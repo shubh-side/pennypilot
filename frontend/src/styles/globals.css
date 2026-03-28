@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-700;
+  }
+
+  body {
+    @apply bg-surface-950 text-surface-100 font-body;
+    font-feature-settings: 'tnum';
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5
+           text-sm font-medium text-white transition-colors duration-200
+           hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950
+           disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-surface-600
+           bg-surface-800 px-4 py-2.5 text-sm font-medium text-surface-200 transition-colors duration-200
+           hover:bg-surface-700 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-surface-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950
+           cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2.5
+           text-sm font-medium text-white transition-colors duration-200
+           hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-950
+           cursor-pointer;
+  }
+
+  .card {
+    @apply rounded-xl border border-surface-800 bg-surface-900 p-6;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-surface-600 bg-surface-800 px-3 py-2.5
+           text-sm text-surface-100 placeholder:text-surface-400
+           focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500
+           transition-colors duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-surface-300 mb-1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

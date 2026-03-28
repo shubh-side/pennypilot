@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pennypilot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pennypilot-config
+  namespace: pennypilot
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_USERNAME: pennypilot
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pennypilot-secrets
+  namespace: pennypilot
+type: Opaque
+stringData:
+  DB_PASSWORD: pennypilot
+  JWT_SECRET: pennypilot-production-secret-change-me-in-real-deployment

@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package pennypilot.analytics;
+
+option java_package = "com.pennypilot.analytics.grpc";
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+
+service AnalyticsService {
+  rpc GetSpendingTrend (SpendingTrendRequest) returns (SpendingTrendResponse);
+  rpc GetCategoryBreakdown (CategoryBreakdownRequest) returns (CategoryBreakdownResponse);
+  rpc GetMonthlyComparison (MonthlyComparisonRequest) returns (MonthlyComparisonResponse);
+}
+
+message SpendingTrendRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_date = 2;
+  google.protobuf.Timestamp end_date = 3;
+  Granularity granularity = 4;
+}
+
+message SpendingTrendResponse {
+  repeated DataPoint data_points = 1;
+}
+
+message DataPoint {
+  google.protobuf.Timestamp date = 1;
+  double amount = 2;
+  string label = 3;
+}
+
+message CategoryBreakdownRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_date = 2;
+  google.protobuf.Timestamp end_date = 3;
+}
+
+message CategoryBreakdownResponse {
+  repeated CategorySlice categories = 1;
+  double total = 2;
+}
+
+message CategorySlice {
+  string category = 1;
+  double amount = 2;
+  double percentage = 3;
+  string color = 4;
+}
+
+message MonthlyComparisonRequest {
+  string user_id = 1;
+  int32 months = 2;
+}
+
+message MonthlyComparisonResponse {
+  repeated MonthData months = 1;
+}
+
+message MonthData {
+  string month = 1;
+  double income = 2;
+  double expense = 3;
+  double savings = 4;
+}
+
+enum Granularity {
+  DAILY = 0;
+  WEEKLY = 1;
+  MONTHLY = 2;
+}

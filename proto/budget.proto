@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package pennypilot.budget;
+
+option java_package = "com.pennypilot.budget.grpc";
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+
+service BudgetService {
+  rpc GetBudget (GetBudgetRequest) returns (BudgetResponse);
+  rpc ListBudgets (ListBudgetsRequest) returns (ListBudgetsResponse);
+  rpc CheckBudgetThreshold (CheckBudgetThresholdRequest) returns (CheckBudgetThresholdResponse);
+}
+
+message GetBudgetRequest {
+  string budget_id = 1;
+}
+
+message ListBudgetsRequest {
+  string user_id = 1;
+  BudgetPeriod period = 2;
+}
+
+message BudgetResponse {
+  string id = 1;
+  string user_id = 2;
+  string category = 3;
+  double limit_amount = 4;
+  double spent_amount = 5;
+  double remaining_amount = 6;
+  BudgetPeriod period = 7;
+  google.protobuf.Timestamp start_date = 8;
+  google.protobuf.Timestamp end_date = 9;
+  double alert_threshold_percent = 10;
+}
+
+message ListBudgetsResponse {
+  repeated BudgetResponse budgets = 1;
+}
+
+message CheckBudgetThresholdRequest {
+  string user_id = 1;
+  string category = 2;
+  double new_expense_amount = 3;
+}
+
+message CheckBudgetThresholdResponse {
+  bool threshold_exceeded = 1;
+  bool limit_exceeded = 2;
+  double current_spent = 3;
+  double limit_amount = 4;
+  double percentage_used = 5;
+  string budget_id = 6;
+}
+
+enum BudgetPeriod {
+  WEEKLY = 0;
+  MONTHLY = 1;
+  YEARLY = 2;
+  CUSTOM = 3;
+}

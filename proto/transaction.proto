@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package pennypilot.transaction;
+
+option java_package = "com.pennypilot.transaction.grpc";
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+
+service TransactionService {
+  rpc GetTransaction (GetTransactionRequest) returns (TransactionResponse);
+  rpc ListTransactions (ListTransactionsRequest) returns (ListTransactionsResponse);
+  rpc GetSpendingSummary (SpendingSummaryRequest) returns (SpendingSummaryResponse);
+}
+
+message GetTransactionRequest {
+  string transaction_id = 1;
+}
+
+message ListTransactionsRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_date = 2;
+  google.protobuf.Timestamp end_date = 3;
+  string category = 4;
+  int32 page = 5;
+  int32 page_size = 6;
+}
+
+message TransactionResponse {
+  string id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string currency = 4;
+  string category = 5;
+  string description = 6;
+  string merchant = 7;
+  TransactionType type = 8;
+  google.protobuf.Timestamp created_at = 9;
+  map<string, string> tags = 10;
+}
+
+message ListTransactionsResponse {
+  repeated TransactionResponse transactions = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message SpendingSummaryRequest {
+  string user_id = 1;
+  google.protobuf.Timestamp start_date = 2;
+  google.protobuf.Timestamp end_date = 3;
+}
+
+message SpendingSummaryResponse {
+  double total_income = 1;
+  double total_expense = 2;
+  repeated CategorySummary categories = 3;
+}
+
+message CategorySummary {
+  string category = 1;
+  double total = 2;
+  int32 count = 3;
+  double percentage = 4;
+}
+
+enum TransactionType {
+  EXPENSE = 0;
+  INCOME = 1;
+  TRANSFER = 2;
+}

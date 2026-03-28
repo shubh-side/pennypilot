@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://${AUTH_SERVICE_HOST:localhost}:8081
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: transaction-service
+          uri: http://${TRANSACTION_SERVICE_HOST:localhost}:8082
+          predicates:
+            - Path=/api/v1/transactions/**
+        - id: budget-service
+          uri: http://${BUDGET_SERVICE_HOST:localhost}:8083
+          predicates:
+            - Path=/api/v1/budgets/**
+        - id: analytics-service
+          uri: http://${ANALYTICS_SERVICE_HOST:localhost}:8084
+          predicates:
+            - Path=/api/v1/analytics/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - http://localhost:3000
+              - http://localhost:5173
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
